@@ -1,5 +1,12 @@
 ---
-import { quinta, usos } from '../data/quinta';
+import { quinta, usos, type TipoId } from '../data/quinta';
+
+interface Props {
+  /** Tipo preseleccionado en el form. */
+  tipo?: TipoId;
+}
+
+const { tipo } = Astro.props;
 const campo = 'mt-1 w-full rounded-lg border border-neutral-300 bg-white px-4 py-3 text-neutral-900 focus:border-bosque focus:ring-2 focus:ring-bosque/30 focus:outline-none';
 ---
 <section id="consulta" class="bg-bosque py-20 text-white">
@@ -13,7 +20,7 @@ const campo = 'mt-1 w-full rounded-lg border border-neutral-300 bg-white px-4 py
       <label class="text-sm font-semibold">Tipo de alquiler *
         <select name="tipo" required class={campo}>
           <option value="">Elegí una opción</option>
-          {usos.map((u) => <option value={u.id} data-etiqueta={u.etiqueta}>{u.titulo} ({u.capacidad.toLowerCase()})</option>)}
+          {usos.map((u) => <option value={u.id} data-etiqueta={u.etiqueta} selected={u.id === tipo}>{u.titulo} ({u.capacidad.toLowerCase()})</option>)}
         </select>
       </label>
       <div class="grid gap-4 sm:grid-cols-2">

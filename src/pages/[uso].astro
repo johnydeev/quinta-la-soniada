@@ -1,0 +1,59 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Galeria from '../components/Galeria.astro';
+import Instalaciones from '../components/Instalaciones.astro';
+import Consulta from '../components/Consulta.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import { usos, type Uso } from '../data/quinta';
+import { foto } from '../lib/fotos';
+
+export const getStaticPaths = (() => usos.map((uso) => ({ params: { uso: uso.slug }, props: { uso } }))) satisfies GetStaticPaths;
+
+const { uso } = Astro.props as { uso: Uso };
+const otros = usos.filter((u) => u.id !== uso.id);
+---
+<Base titulo={uso.seo.titulo} descripcion={uso.seo.descripcion} miga={uso.titulo}>
+  <Hero titulo={uso.h1} bajada={uso.bajada} imagen={foto(uso.heroFoto)} alt={uso.heroAlt} />
+  <main>
+    <section class="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[3fr_2fr]">
+      <div class="space-y-5 text-lg leading-relaxed text-neutral-700">
+        {uso.parrafos.map((p) => <p>{p}</p>)}
+      </div>
+      <aside class="self-start rounded-2xl bg-white p-7 shadow-sm ring-1 ring-black/5">
+        <p class="text-sm font-semibold tracking-wide text-terracota uppercase">{uso.capacidad}</p>
+        <h2 class="mt-2 font-display text-2xl font-semibold text-bosque">Ideal para</h2>
+        <ul class="mt-4 space-y-2 text-neutral-800">
+          {uso.idealPara.map((item) => (
+            <li class="flex items-center gap-3">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-terracota" aria-hidden="true"></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a href="#consulta" class="mt-7 inline-flex w-full justify-center rounded-full bg-bosque px-5 py-3 font-semibold text-white transition hover:bg-bosque-oscuro">Consultar disponibilidad</a>
+      </aside>
+    </section>
+    <Galeria slugs={uso.areas} />
+    <Instalaciones />
+    <Consulta tipo={uso.id} />
+    <section class="mx-auto max-w-6xl px-5 pt-20">
+      <h2 class="font-display text-3xl font-semibold text-bosque-oscuro">Otras formas de disfrutar la quinta</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {otros.map((o) => (
+          <a href={`/${o.slug}/`} class="group rounded-2xl bg-white p-7 shadow-sm ring-1 ring-black/5 transition hover:shadow-md">
+            <h3 class="font-display text-2xl font-semibold text-bosque group-hover:underline">{o.titulo}</h3>
+            <p class="mt-1 text-sm font-semibold text-terracota">{o.capacidad}</p>
+            <p class="mt-3 text-neutral-700">{o.descripcion}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+    <Ubicacion />
+  </main>
+  <Footer />
+  <WhatsAppFlotante />
+</Base>
