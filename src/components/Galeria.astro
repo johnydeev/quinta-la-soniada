@@ -1,0 +1,72 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { areas } from '../data/quinta';
+import { altDesdeRuta, fotosDeArea } from '../lib/fotos';
+
+interface Props {
+  /** Slugs de áreas a mostrar, en orden. Por defecto, todas. */
+  slugs?: string[];
+}
+
+const { slugs = areas.map((a) => a.slug) } = Astro.props;
+const elegidas = slugs.map((slug) => areas.find((a) => a.slug === slug)!);
+
+const secciones = await Promise.all(
+  elegidas.map(async (area) => {
+    const fotos = await Promise.all(
+      fotosDeArea(area.slug).map(async ({ ruta, img }) => {
+        const ancho = Math.min(img.width, 1600);
+        const alto = Math.round((img.height * ancho) / img.width);
+        const grande = await getImage({ src: img, width: ancho, format: 'webp' });
+        return { img, alt: altDesdeRuta(ruta), grande: grande.src, ancho, alto };
+      }),
+    );
+    return { ...area, fotos };
+  }),
+);
+---
+<section id="galeria" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-5">
+    <h2 class="font-display text-3xl font-semibold text-bosque-oscuro sm:text-4xl">Conocé la quinta</h2>
+    <p class="mt-3 max-w-2xl text-neutral-600">Tocá cualquier foto para verla en grande.</p>
+    {secciones.map((s) => (
+      <div class="mt-14">
+        <h3 class="font-display text-2xl font-semibold text-bosque">{s.titulo}</h3>
+        <p class="mt-1 text-neutral-600">{s.descripcion}</p>
+        <div data-galeria class="mt-6 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {s.fotos.map((f, i) => (
+            <a
+              href={f.grande}
+              data-pswp-width={f.ancho}
+              data-pswp-height={f.alto}
+              class={`group block overflow-hidden rounded-xl ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
+            >
+              <Image
+                src={f.img}
+                alt={f.alt}
+                widths={i === 0 ? [480, 800, 1200] : [320, 480, 640]}
+                sizes={i === 0 ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1024px) 280px, 50vw'}
+                class="aspect-square h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: galeria,
+      children: 'a',
+      bgOpacity: 0.95,
+      pswpModule: () => import('photoswipe'),
+    });
+    lightbox.init();
+  });
+</script>

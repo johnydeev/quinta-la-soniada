@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --color-crema: #f7f3ea;
+  --color-bosque: #2f4a36;
+  --color-bosque-oscuro: #1f3325;
+  --color-terracota: #c0643c;
+  --color-wa: #25d366;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-crema); color: #22261f; }

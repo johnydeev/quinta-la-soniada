@@ -1,0 +1,14 @@
+---
+import { instalaciones } from '../data/quinta';
+---
+<section id="instalaciones" class="mx-auto max-w-6xl px-5 py-20">
+  <h2 class="font-display text-3xl font-semibold text-bosque-oscuro sm:text-4xl">Instalaciones</h2>
+  <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
+    {instalaciones.map((item) => (
+      <li class="flex items-center gap-3 text-neutral-800">
+        <svg class="h-5 w-5 shrink-0 text-terracota" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
+        {item}
+      </li>
+    ))}
+  </ul>
+</section>

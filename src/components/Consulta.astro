@@ -1,0 +1,69 @@
+---
+import { quinta, usos } from '../data/quinta';
+const campo = 'mt-1 w-full rounded-lg border border-neutral-300 bg-white px-4 py-3 text-neutral-900 focus:border-bosque focus:ring-2 focus:ring-bosque/30 focus:outline-none';
+---
+<section id="consulta" class="bg-bosque py-20 text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-semibold sm:text-4xl">Consultá disponibilidad</h2>
+      <p class="mt-4 text-white/85">Completá estos datos y se abre WhatsApp con tu consulta lista para enviar. Te respondemos con disponibilidad y precio.</p>
+      <p class="mt-6 text-white/70">O escribinos directo al <a class="underline" href={`https://wa.me/${quinta.whatsapp}`} target="_blank" rel="noopener">{quinta.whatsappVisible}</a></p>
+    </div>
+    <form id="form-consulta" data-nombre={quinta.nombre} data-numero={quinta.whatsapp} class="grid gap-4 rounded-2xl bg-crema p-6 text-neutral-800 sm:p-8">
+      <label class="text-sm font-semibold">Tipo de alquiler *
+        <select name="tipo" required class={campo}>
+          <option value="">Elegí una opción</option>
+          {usos.map((u) => <option value={u.id} data-etiqueta={u.etiqueta}>{u.titulo} ({u.capacidad.toLowerCase()})</option>)}
+        </select>
+      </label>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="text-sm font-semibold">Fecha tentativa *
+          <input type="date" name="fecha" required class={campo} />
+        </label>
+        <label class="text-sm font-semibold">Cantidad de personas
+          <input type="number" name="personas" min="1" max="150" inputmode="numeric" class={campo} />
+        </label>
+      </div>
+      <label class="text-sm font-semibold">Tu nombre
+        <input type="text" name="nombre" autocomplete="given-name" class={campo} />
+      </label>
+      <label class="text-sm font-semibold">Comentario
+        <textarea name="comentario" rows="3" class={campo}></textarea>
+      </label>
+      <button type="submit" class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-wa px-6 py-3.5 font-semibold text-neutral-900 transition hover:brightness-95">
+        Enviar consulta por WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { armarMensaje, linkWhatsApp } from '../lib/whatsapp';
+
+  const form = document.querySelector<HTMLFormElement>('#form-consulta')!;
+  const selectTipo = form.querySelector<HTMLSelectElement>('select[name="tipo"]')!;
+  const inputFecha = form.querySelector<HTMLInputElement>('input[name="fecha"]')!;
+
+  const hoy = new Date();
+  inputFecha.min = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-tipo]').forEach((link) => {
+    link.addEventListener('click', () => {
+      selectTipo.value = link.dataset.tipo!;
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const datos = new FormData(form);
+    const etiqueta = selectTipo.selectedOptions[0].dataset.etiqueta!;
+    const mensaje = armarMensaje(form.dataset.nombre!, {
+      tipo: etiqueta,
+      fecha: String(datos.get('fecha')),
+      personas: String(datos.get('personas') ?? ''),
+      nombre: String(datos.get('nombre') ?? ''),
+      comentario: String(datos.get('comentario') ?? ''),
+    });
+    window.open(linkWhatsApp(form.dataset.numero!, mensaje), '_blank', 'noopener');
+  });
+</script>
