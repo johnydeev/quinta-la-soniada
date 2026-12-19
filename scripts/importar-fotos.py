@@ -10,12 +10,12 @@ MAPEO = {
     "pileta": [
         ("portada.jpeg", "pileta-con-escalera"),
         (P + "19.04.12 (2).jpeg", "pileta-y-glorieta"),
-        (P + "19.04.14.jpeg", "pileta-al-atardecer"),
-        (P + "19.04.07 (2).jpeg", "parque-pileta-y-glorieta"),
-        (P + "19.04.08.jpeg", "vista-de-la-pileta"),
         (P + "19.04.11.jpeg", "glorieta-de-paja"),
-        (P + "19.04.19.jpeg", "glorieta-y-jardin"),
         (P + "19.04.18 (1).jpeg", "glorieta-y-senderos"),
+        (P + "19.04.07 (2).jpeg", "parque-pileta-y-glorieta"),
+        (P + "19.04.14.jpeg", "pileta-al-atardecer"),
+        (P + "19.04.08.jpeg", "vista-de-la-pileta"),
+        (P + "19.04.19.jpeg", "glorieta-y-jardin"),
         (P + "19.04.11 (1).jpeg", "sendero-a-la-glorieta"),
         (P + "19.04.22 (1).jpeg", "glorieta-junto-a-la-pileta"),
     ],
@@ -30,6 +30,7 @@ MAPEO = {
         (P + "19.04.22.jpeg", "galeria-hacia-la-pileta"),
     ],
     "casa": [
+        (P + "19.04.07 (1).jpeg", "patio-iluminado-de-noche"),
         (P + "19.04.17.jpeg", "comedor"),
         (P + "19.04.18.jpeg", "comedor-y-estufa-a-leña"),
         (P + "19.04.16 (2).jpeg", "living"),
@@ -38,7 +39,6 @@ MAPEO = {
         (P + "19.04.27.jpeg", "exterior-de-la-casa"),
         (P + "19.04.28 (1).jpeg", "frente-de-la-casa"),
         (P + "19.04.09.jpeg", "pergola"),
-        (P + "19.04.07 (1).jpeg", "patio-iluminado-de-noche"),
     ],
     "parque": [
         (P + "19.04.07 (3).jpeg", "parque-hacia-la-pileta"),

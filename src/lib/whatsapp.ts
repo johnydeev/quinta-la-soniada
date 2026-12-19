@@ -1,6 +1,8 @@
 export interface Consulta {
   tipo: string;
   fecha: string;
+  /** Fecha de salida (estadías). */
+  salida?: string;
   personas?: string;
   nombre?: string;
   comentario?: string;
@@ -15,7 +17,9 @@ export function armarMensaje(nombreQuinta: string, c: Consulta): string {
   const lineas = [
     `Hola! Quiero consultar disponibilidad en ${nombreQuinta}.`,
     `Tipo: ${c.tipo}`,
-    `Fecha: ${formatearFecha(c.fecha)}`,
+    c.salida?.trim()
+      ? `Fechas: del ${formatearFecha(c.fecha)} al ${formatearFecha(c.salida)}`
+      : `Fecha: ${formatearFecha(c.fecha)}`,
   ];
   const opcionales: [string, string | undefined][] = [
     ['Personas', c.personas],

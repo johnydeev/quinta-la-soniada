@@ -8,6 +8,9 @@ interface Props {
   slugs?: string[];
 }
 
+/** Fotos visibles por área: la primera ocupa 2x2 y las otras 4 cierran la grilla en 2 y 4 columnas. */
+const VISIBLES = 5;
+
 const { slugs = areas.map((a) => a.slug) } = Astro.props;
 const elegidas = slugs.map((slug) => areas.find((a) => a.slug === slug)!);
 
@@ -25,40 +28,60 @@ const secciones = await Promise.all(
   }),
 );
 ---
-<section id="galeria" class="bg-white py-20">
+<section id="galeria" class="bg-white py-20 sm:py-24">
   <div class="mx-auto max-w-6xl px-5">
     <h2 class="font-display text-3xl font-semibold text-bosque-oscuro sm:text-4xl">Conocé la quinta</h2>
-    <p class="mt-3 max-w-2xl text-neutral-600">Tocá cualquier foto para verla en grande.</p>
+    <p class="mt-3 max-w-2xl text-neutral-600">Elegí una foto para verla en grande y pasar a las siguientes.</p>
     {secciones.map((s) => (
       <div class="mt-14">
-        <h3 class="font-display text-2xl font-semibold text-bosque">{s.titulo}</h3>
-        <p class="mt-1 text-neutral-600">{s.descripcion}</p>
-        <div data-galeria class="mt-6 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
-          {s.fotos.map((f, i) => (
-            <a
-              href={f.grande}
-              data-pswp-width={f.ancho}
-              data-pswp-height={f.alto}
-              class={`group block overflow-hidden rounded-xl ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
-            >
-              <Image
-                src={f.img}
-                alt={f.alt}
-                widths={i === 0 ? [480, 800, 1200] : [320, 480, 640]}
-                sizes={i === 0 ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1024px) 280px, 50vw'}
-                class="aspect-square h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-            </a>
-          ))}
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div>
+            <h3 class="font-display text-2xl font-semibold text-bosque">{s.titulo}</h3>
+            <p class="mt-1 text-neutral-600">{s.descripcion}</p>
+          </div>
+          {s.fotos.length > VISIBLES && (
+            <button type="button" data-ver-todas class="inline-flex min-h-11 items-center gap-2 rounded-full border border-bosque px-4 text-sm font-semibold text-bosque transition hover:bg-bosque/5">
+              Ver las {s.fotos.length} fotos
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          )}
+        </div>
+        <div data-galeria class="mt-6 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+          {s.fotos.map((f, i) =>
+            i < VISIBLES ? (
+              <a
+                href={f.grande}
+                data-pswp-width={f.ancho}
+                data-pswp-height={f.alto}
+                class={`group block overflow-hidden rounded-xl ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
+              >
+                <Image
+                  src={f.img}
+                  alt={f.alt}
+                  widths={i === 0 ? [480, 800, 1200] : [320, 480, 640]}
+                  sizes={i === 0 ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1024px) 280px, 50vw'}
+                  class="aspect-square h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105"
+                />
+              </a>
+            ) : (
+              <a href={f.grande} data-pswp-width={f.ancho} data-pswp-height={f.alto} hidden aria-label={f.alt}></a>
+            ),
+          )}
         </div>
       </div>
     ))}
+    <div class="mt-16 flex flex-col items-start gap-5 rounded-2xl bg-crema p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+      <p class="font-display text-2xl font-semibold text-bosque-oscuro text-balance">¿Te imaginás tu próximo encuentro acá?</p>
+      <a href="#consulta" class="inline-flex min-h-12 shrink-0 items-center rounded-full bg-terracota px-6 font-semibold text-white transition hover:brightness-110">Consultar disponibilidad</a>
+    </div>
   </div>
 </section>
 
 <script>
   import PhotoSwipeLightbox from 'photoswipe/lightbox';
   import 'photoswipe/style.css';
+
+  const VISIBLES = 5;
 
   document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
     const lightbox = new PhotoSwipeLightbox({
@@ -68,5 +91,9 @@ const secciones = await Promise.all(
       pswpModule: () => import('photoswipe'),
     });
     lightbox.init();
+
+    // "Ver las N fotos" abre en la primera foto que no está en la grilla.
+    const boton = galeria.parentElement?.querySelector<HTMLButtonElement>('[data-ver-todas]');
+    boton?.addEventListener('click', () => lightbox.loadAndOpen(VISIBLES, { gallery: galeria }));
   });
 </script>

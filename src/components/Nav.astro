@@ -1,14 +1,44 @@
 ---
 import { quinta, usos } from '../data/quinta';
+
+const actual = Astro.url.pathname;
 ---
-<nav aria-label="Principal" class="absolute inset-x-0 top-0 z-30">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 text-white">
-    <a href="/" class="font-display text-xl font-semibold">{quinta.nombre}</a>
-    <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
+<nav
+  id="nav"
+  aria-label="Principal"
+  class="group/nav fixed inset-x-0 top-0 z-30 text-white transition-[background-color,box-shadow] duration-300 data-solida:bg-bosque-oscuro/95 data-solida:shadow-[0_6px_20px_-12px_rgb(0_0_0/0.6)]"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:py-3">
+    <a href="/" class="inline-flex min-h-11 items-center font-display text-xl font-semibold">{quinta.nombre}</a>
+    <ul class="hidden items-center gap-1 text-sm font-medium md:flex">
       {usos.map((u) => (
-        <li><a href={`/${u.slug}/`} class="text-white/85 transition hover:text-white">{u.titulo}</a></li>
+        <li>
+          <a
+            href={`/${u.slug}/`}
+            aria-current={actual === `/${u.slug}/` ? 'page' : undefined}
+            class="inline-flex min-h-11 items-center rounded-full px-3 text-white/85 transition hover:text-white aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+          >{u.nav}</a>
+        </li>
       ))}
     </ul>
-    <a href="#consulta" class="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur-sm transition hover:bg-white/25">Consultar</a>
+    <a href="#consulta" class="inline-flex min-h-11 items-center rounded-full bg-terracota px-5 text-sm font-semibold shadow-[0_4px_14px_-6px_rgb(0_0_0/0.5)] transition hover:brightness-110">Consultar</a>
   </div>
+  <ul class="mx-auto flex max-w-6xl justify-between gap-2 px-3 pb-1 text-sm font-medium md:hidden">
+    {usos.map((u) => (
+      <li>
+        <a
+          href={`/${u.slug}/`}
+          aria-current={actual === `/${u.slug}/` ? 'page' : undefined}
+          class="inline-flex min-h-11 items-center px-2 text-white/85 aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+        >{u.nav}</a>
+      </li>
+    ))}
+  </ul>
 </nav>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const actualizar = () => nav.toggleAttribute('data-solida', window.scrollY > 24);
+  actualizar();
+  window.addEventListener('scroll', actualizar, { passive: true });
+</script>

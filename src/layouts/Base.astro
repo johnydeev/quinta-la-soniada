@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import { quinta } from '../data/quinta';
@@ -8,24 +10,30 @@ interface Props {
   descripcion?: string;
   /** Miga de pan para páginas internas: nombre de la página actual. */
   miga?: string;
+  /** Foto para la vista previa al compartir; se recorta a 1200x630. */
+  ogImagen?: ImageMetadata;
 }
 
 const {
   titulo = `${quinta.nombre} | Alquiler de quinta en ${quinta.zona.split(',')[0]}`,
   descripcion = quinta.descripcion,
   miga,
+  ogImagen,
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
 const home = new URL('/', Astro.site);
-const og = new URL('/og.jpg', Astro.site);
+const ogSrc = ogImagen
+  ? (await getImage({ src: ogImagen, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src
+  : '/og.jpg';
+const og = new URL(ogSrc, Astro.site);
 const negocio = {
   '@context': 'https://schema.org',
   '@type': 'LodgingBusiness',
   name: quinta.nombre,
   description: quinta.descripcion,
   url: home.href,
-  image: og.href,
+  image: new URL('/og.jpg', Astro.site).href,
   telephone: `+${quinta.whatsapp}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Ranchos', addressRegion: 'Buenos Aires', addressCountry: 'AR' },
   geo: { '@type': 'GeoCoordinates', latitude: quinta.geo.lat, longitude: quinta.geo.lng },
@@ -44,7 +52,7 @@ if (miga) {
 }
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,8 +1,15 @@
 ---
 import { quinta } from '../data/quinta';
 ---
-<section id="ubicacion" class="mx-auto max-w-6xl px-5 py-20 text-center">
-  <h2 class="font-display text-3xl font-semibold text-bosque-oscuro sm:text-4xl">Ubicación</h2>
-  <p class="mt-3 text-lg text-neutral-700">{quinta.zona}</p>
-  <a href={quinta.mapsUrl} target="_blank" rel="noopener" class="mt-8 inline-flex rounded-full bg-bosque px-6 py-3 font-semibold text-white transition hover:bg-bosque-oscuro">Cómo llegar (Google Maps)</a>
+<section id="ubicacion" class="mx-auto max-w-6xl px-5 py-20 sm:py-24">
+  <div class="flex flex-col gap-6 border-t border-bosque/20 pt-10 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="font-display text-3xl font-semibold text-bosque-oscuro sm:text-4xl">Ubicación</h2>
+      <p class="mt-3 text-lg text-neutral-700">{quinta.zona}</p>
+    </div>
+    <a href={quinta.mapsUrl} target="_blank" rel="noopener" class="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full border border-bosque px-6 font-semibold text-bosque transition hover:bg-bosque/5 sm:self-auto">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Cómo llegar (Google Maps)
+    </a>
+  </div>
 </section>

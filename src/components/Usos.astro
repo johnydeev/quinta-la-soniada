@@ -1,20 +1,11 @@
 ---
+import TarjetaUso from './TarjetaUso.astro';
 import { usos } from '../data/quinta';
 ---
-<section id="usos" class="mx-auto max-w-6xl px-5 py-20">
+<section id="usos" class="mx-auto max-w-6xl px-5 py-20 sm:py-24">
   <h2 class="font-display text-3xl font-semibold text-bosque-oscuro sm:text-4xl">¿Para qué la querés?</h2>
   <p class="mt-3 max-w-2xl text-neutral-600">Tres formas de disfrutar la quinta. Consultanos por WhatsApp y te respondemos con disponibilidad.</p>
   <div class="mt-10 grid gap-6 md:grid-cols-3">
-    {usos.map((uso) => (
-      <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-black/5">
-        <h3 class="font-display text-2xl font-semibold text-bosque"><a href={`/${uso.slug}/`} class="hover:underline">{uso.titulo}</a></h3>
-        <p class="mt-2 text-sm font-semibold text-terracota">{uso.capacidad}</p>
-        <p class="mt-4 flex-1 text-neutral-700">{uso.descripcion}</p>
-        <div class="mt-6 grid grid-cols-2 gap-3">
-          <a href={`/${uso.slug}/`} class="inline-flex justify-center rounded-full border border-bosque px-4 py-2.5 font-semibold text-bosque transition hover:bg-bosque/5">Ver más</a>
-          <a href="#consulta" data-tipo={uso.id} class="inline-flex justify-center rounded-full bg-bosque px-4 py-2.5 font-semibold text-white transition hover:bg-bosque-oscuro">Consultar</a>
-        </div>
-      </article>
-    ))}
+    {usos.map((uso) => <TarjetaUso uso={uso} />)}
   </div>
 </section>

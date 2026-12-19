@@ -28,6 +28,24 @@ describe('armarMensaje', () => {
   });
 });
 
+describe('armarMensaje con salida', () => {
+  it('muestra el rango cuando hay fecha de salida', () => {
+    const msg = armarMensaje('Quinta La Soñada', {
+      tipo: 'Estadía', fecha: '2026-11-13', salida: '2026-11-15', personas: '12',
+    });
+    expect(msg).toBe(
+      'Hola! Quiero consultar disponibilidad en Quinta La Soñada.\n' +
+      'Tipo: Estadía\nFechas: del 13/11/2026 al 15/11/2026\nPersonas: 12',
+    );
+  });
+
+  it('ignora una salida vacía', () => {
+    const msg = armarMensaje('Quinta La Soñada', { tipo: 'Evento', fecha: '2026-11-13', salida: '' });
+    expect(msg).toContain('Fecha: 13/11/2026');
+    expect(msg).not.toContain('Fechas:');
+  });
+});
+
 describe('linkWhatsApp', () => {
   it('arma link wa.me con texto codificado', () => {
     expect(linkWhatsApp('5491169000860', 'Hola! ¿Hay lugar?')).toBe(

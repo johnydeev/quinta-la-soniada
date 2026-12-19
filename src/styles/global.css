@@ -8,9 +8,31 @@
   --color-crema: #f7f3ea;
   --color-bosque: #2f4a36;
   --color-bosque-oscuro: #1f3325;
-  --color-terracota: #c0643c;
+  /* Oscurecida para pasar AA (5.4:1 sobre blanco, 4.9:1 sobre crema). */
+  --color-terracota: #a8522e;
   --color-wa: #25d366;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Deja lugar a la barra fija al saltar a un ancla. */
+  scroll-padding-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  html { scroll-padding-top: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body { background: var(--color-crema); color: #22261f; }
+
+::selection { background: var(--color-terracota); color: #fff; }
+
+/* Anillo de foco en dos tonos: visible sobre fondos claros, oscuros y fotos. */
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--color-bosque-oscuro);
+}
